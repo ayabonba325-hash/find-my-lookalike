@@ -13,449 +13,330 @@
 
 <style>
 :root {
-  --bg: #09090d;
-  --surface: #111116;
-  --surface2: #17171f;
-  --purple: #a78bfa;
-  --white: #f5f4f8;
-  --muted: #92919f;
-  --border: rgba(255,255,255,.09);
+  --bg:#09090d;
+  --surface:#111116;
+  --surface2:#17171f;
+  --purple:#a78bfa;
+  --white:#f5f4f8;
+  --muted:#92919f;
+  --border:rgba(255,255,255,.09);
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Manrope',sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
 }
 
-body {
-  background: var(--bg);
-  color: var(--white);
-  font-family: 'Manrope', sans-serif;
-  min-height: 100vh;
-  overflow-x: hidden;
+button{font-family:inherit}
+
+.background-glow{
+  position:fixed;
+  width:480px;height:480px;
+  border-radius:50%;
+  background:#7951b5;
+  filter:blur(180px);
+  opacity:.12;
+  top:-240px;left:50%;
+  transform:translateX(-50%);
+  pointer-events:none;
+  z-index:-1;
 }
 
-button {
-  font-family: inherit;
+nav{
+  height:76px;padding:0 7%;
+  display:flex;justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--border);
 }
 
-.background-glow {
-  position: fixed;
-  width: 480px;
-  height: 480px;
-  border-radius: 50%;
-  background: #7951b5;
-  filter: blur(180px);
-  opacity: .12;
-  top: -240px;
-  left: 50%;
-  transform: translateX(-50%);
-  pointer-events: none;
-  z-index: -1;
+.brand{
+  font-family:'DM Sans',sans-serif;
+  font-weight:800;font-size:17px;
+  letter-spacing:-.7px;
 }
 
-/* NAVIGATION */
+.brand span{color:var(--purple)}
 
-nav {
-  height: 76px;
-  padding: 0 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid var(--border);
+.nav-label{
+  color:var(--muted);
+  font-size:11px;letter-spacing:1.5px;
 }
 
-.brand {
-  font-family: 'DM Sans', sans-serif;
-  font-weight: 800;
-  font-size: 17px;
-  letter-spacing: -.7px;
+main{max-width:1100px;width:88%;margin:auto}
+
+.hero{
+  text-align:center;
+  padding:105px 10px 65px;
 }
 
-.brand span {
-  color: var(--purple);
+.overline{
+  display:inline-flex;align-items:center;gap:9px;
+  color:#c4b3ee;
+  border:1px solid #a78bfa35;
+  background:#a78bfa0b;
+  padding:9px 15px;border-radius:50px;
+  font-size:10px;letter-spacing:2px;
+  margin-bottom:28px;
 }
 
-.nav-label {
-  color: var(--muted);
-  font-size: 11px;
-  letter-spacing: 1.5px;
+.dot{
+  height:6px;width:6px;border-radius:50%;
+  background:#a78bfa;box-shadow:0 0 10px #a78bfa;
 }
 
-/* HERO */
-
-main {
-  max-width: 1100px;
-  width: 88%;
-  margin: auto;
+.hero h1{
+  font-size:clamp(42px,8vw,78px);
+  line-height:1.08;letter-spacing:-4px;
+  font-weight:700;
 }
 
-.hero {
-  text-align: center;
-  padding: 105px 10px 65px;
+.hero h1 span{
+  background:linear-gradient(110deg,#a78bfa,#e8e4f5,#9e8ad8);
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
 }
 
-.overline {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  color: #c4b3ee;
-  border: 1px solid #a78bfa35;
-  background: #a78bfa0b;
-  padding: 9px 15px;
-  border-radius: 50px;
-  font-size: 10px;
-  letter-spacing: 2px;
-  margin-bottom: 28px;
+.hero-description{
+  max-width:490px;margin:24px auto 0;
+  color:var(--muted);font-size:14px;line-height:1.9;
 }
 
-.dot {
-  height: 6px;
-  width: 6px;
-  border-radius: 50%;
-  background: #a78bfa;
-  box-shadow: 0 0 10px #a78bfa;
+.section-heading{
+  display:flex;justify-content:space-between;
+  align-items:end;margin-bottom:20px;
 }
 
-.hero h1 {
-  font-size: clamp(42px,8vw,78px);
-  line-height: 1.08;
-  letter-spacing: -4px;
-  font-weight: 700;
+.section-heading h2{font-size:19px;font-weight:600}
+.section-heading p{color:var(--muted);font-size:11px}
+
+.categories{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
 }
 
-.hero h1 span {
-  background: linear-gradient(
-    110deg,#a78bfa,#e8e4f5,#9e8ad8
-  );
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
+.category{
+  position:relative;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:13px;padding:25px 20px;
+  text-align:left;cursor:pointer;
+  transition:.25s ease;color:white;
+  min-height:165px;
 }
 
-.hero-description {
-  max-width: 490px;
-  margin: 24px auto 0;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.9;
+.category:hover{
+  border-color:#a78bfa75;
+  transform:translateY(-3px);
+  background:#171421;
 }
 
-/* CATEGORY SECTION */
-
-.section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  margin-bottom: 20px;
+.category.active{
+  border-color:var(--purple);
+  background:linear-gradient(145deg,#20182d,#121119);
+  box-shadow:0 0 25px #a78bfa12;
 }
 
-.section-heading h2 {
-  font-size: 19px;
-  font-weight: 600;
+.category-icon{
+  display:block;font-size:25px;margin-bottom:25px;
 }
 
-.section-heading p {
-  color: var(--muted);
-  font-size: 11px;
+.category h3{font-size:14px;font-weight:600;margin-bottom:8px}
+.category p{color:var(--muted);font-size:11px;line-height:1.6}
+
+.selected-mark{
+  position:absolute;top:17px;right:17px;
+  width:19px;height:19px;
+  border:1px solid #ffffff30;border-radius:50%;
 }
 
-.categories {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 16px;
+.category.active .selected-mark{
+  background:var(--purple);border-color:var(--purple);
 }
 
-.category {
-  position: relative;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  padding: 25px 20px;
-  text-align: left;
-  cursor: pointer;
-  transition: .25s ease;
-  color: white;
-  min-height: 165px;
+.category.active .selected-mark::after{
+  content:"✓";color:#100d17;font-size:12px;
+  display:block;text-align:center;font-weight:bold;
 }
 
-.category:hover {
-  border-color: #a78bfa75;
-  transform: translateY(-3px);
-  background: #171421;
+.upload-section{
+  margin:65px 0 90px;
+  background:linear-gradient(145deg,#14131b,#101015);
+  border:1px solid var(--border);
+  border-radius:17px;padding:38px;
 }
 
-.category.active {
-  border-color: var(--purple);
-  background: linear-gradient(145deg,#20182d,#121119);
-  box-shadow: 0 0 25px #a78bfa12;
+.upload-header{margin-bottom:27px}
+.upload-header h2{font-size:23px;font-weight:600;letter-spacing:-.7px}
+.upload-header p{
+  font-size:12px;color:var(--muted);
+  margin-top:9px;line-height:1.7;
 }
 
-.category-icon {
-  display: block;
-  font-size: 25px;
-  margin-bottom: 25px;
+.drop-zone{
+  border:1px dashed #8e79c35c;
+  border-radius:12px;background:#a78bfa06;
+  min-height:215px;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:25px;text-align:center;
 }
 
-.category h3 {
-  font-size: 14px;
-  font-weight: 600;
-  margin-bottom: 8px;
+.upload-symbol{
+  width:52px;height:52px;
+  border:1px solid #a78bfa45;
+  background:#a78bfa12;border-radius:13px;
+  display:grid;place-items:center;
+  font-size:23px;margin-bottom:18px;
 }
 
-.category p {
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.6;
+.drop-zone h3{font-size:14px;font-weight:600}
+.drop-zone p{color:var(--muted);font-size:11px;margin-top:9px}
+
+.upload-actions{
+  display:flex;gap:12px;margin-top:22px;
+  width:100%;max-width:390px;
 }
 
-.selected-mark {
-  position: absolute;
-  top: 17px;
-  right: 17px;
-  width: 19px;
-  height: 19px;
-  border: 1px solid #ffffff30;
-  border-radius: 50%;
+.btn{
+  border-radius:7px;padding:14px 17px;
+  font-size:11px;font-weight:700;
+  cursor:pointer;transition:.2s;flex:1;
 }
 
-.category.active .selected-mark {
-  background: var(--purple);
-  border-color: var(--purple);
+.btn-outline{
+  color:white;background:#ffffff08;
+  border:1px solid #ffffff25;
 }
 
-.category.active .selected-mark::after {
-  content: "✓";
-  color: #100d17;
-  font-size: 12px;
-  display: block;
-  text-align: center;
-  font-weight: bold;
+.btn-outline:hover{border-color:var(--purple)}
+
+.btn-primary{
+  background:linear-gradient(110deg,#c5a8ff,#e5dff6);
+  color:#17111f;border:none;
 }
 
-/* UPLOAD AREA */
-
-.upload-section {
-  margin: 65px 0 90px;
-  background: linear-gradient(145deg,#14131b,#101015);
-  border: 1px solid var(--border);
-  border-radius: 17px;
-  padding: 38px;
+.btn-primary:hover{
+  filter:brightness(1.1);transform:translateY(-2px);
 }
 
-.upload-header {
-  margin-bottom: 27px;
+.btn:disabled{
+  opacity:.45;cursor:not-allowed;transform:none;
 }
 
-.upload-header h2 {
-  font-size: 23px;
-  font-weight: 600;
-  letter-spacing: -.7px;
+#previewArea{display:none;margin-top:22px;text-align:center}
+
+#preview{
+  width:100%;max-height:340px;
+  object-fit:contain;border-radius:10px;
+  background:#08080c;
 }
 
-.upload-header p {
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 9px;
-  line-height: 1.7;
+.remove-button{
+  color:#d89aaa;border:none;background:none;
+  padding:12px;cursor:pointer;font-size:11px;
 }
 
-.drop-zone {
-  border: 1px dashed #8e79c35c;
-  border-radius: 12px;
-  background: #a78bfa06;
-  min-height: 215px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 25px;
-  text-align: center;
+/* FACE SELECTION */
+
+#facePanel{
+  display:none;
+  margin-top:25px;
+  padding:20px;
+  border:1px solid #a78bfa35;
+  background:#a78bfa08;
+  border-radius:12px;
 }
 
-.upload-symbol {
-  width: 52px;
-  height: 52px;
-  border: 1px solid #a78bfa45;
-  background: #a78bfa12;
-  border-radius: 13px;
-  display: grid;
-  place-items: center;
-  font-size: 23px;
-  margin-bottom: 18px;
+#facePanel h3{
+  font-size:15px;
+  margin-bottom:8px;
 }
 
-.drop-zone h3 {
-  font-size: 14px;
-  font-weight: 600;
+.face-instruction{
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.7;
+  margin-bottom:17px;
 }
 
-.drop-zone p {
-  color: var(--muted);
-  font-size: 11px;
-  margin-top: 9px;
+.face-options{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
 }
 
-.upload-actions {
-  display: flex;
-  gap: 12px;
-  margin-top: 22px;
-  width: 100%;
-  max-width: 390px;
+.face-option{
+  border:1px solid var(--border);
+  background:#ffffff05;
+  border-radius:10px;
+  padding:12px;
+  color:white;
+  cursor:pointer;
+  transition:.2s;
 }
 
-.btn {
-  border-radius: 7px;
-  padding: 14px 17px;
-  font-size: 11px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: .2s;
-  flex: 1;
+.face-option:hover,
+.face-option.selected{
+  border-color:var(--purple);
+  background:#a78bfa13;
 }
 
-.btn-outline {
-  color: white;
-  background: #ffffff08;
-  border: 1px solid #ffffff25;
+.face-option img{
+  width:100%;
+  height:145px;
+  object-fit:contain;
+  background:#08080c;
+  border-radius:7px;
+  margin-bottom:10px;
 }
 
-.btn-outline:hover {
-  border-color: var(--purple);
+.face-option span{
+  font-size:11px;
+  font-weight:700;
 }
 
-.btn-primary {
-  background: linear-gradient(110deg,#c5a8ff,#e5dff6);
-  color: #17111f;
-  border: none;
+.status{
+  text-align:center;color:var(--purple);
+  font-size:12px;margin-top:15px;line-height:1.6;
+  min-height:18px;
 }
 
-.btn-primary:hover {
-  filter: brightness(1.1);
-  transform: translateY(-2px);
+.privacy{
+  text-align:center;font-size:10px;
+  color:#777583;margin-top:20px;line-height:1.8;
 }
 
-#previewArea {
-  display: none;
-  margin-top: 22px;
-  text-align: center;
+footer{
+  border-top:1px solid var(--border);
+  padding:27px 7%;
+  display:flex;justify-content:space-between;
+  gap:15px;color:#777583;font-size:10px;
 }
 
-#preview {
-  width: 100%;
-  max-height: 340px;
-  object-fit: contain;
-  border-radius: 10px;
-  background: #08080c;
-}
-
-.remove-button {
-  color: #d89aaa;
-  border: none;
-  background: none;
-  padding: 12px;
-  cursor: pointer;
-  font-size: 11px;
-}
-
-#findButton {
-  width: 100%;
-  margin-top: 20px;
-  padding: 17px;
-  letter-spacing: .8px;
-}
-
-.status {
-  text-align: center;
-  color: var(--purple);
-  font-size: 12px;
-  margin-top: 15px;
-  line-height: 1.6;
-}
-
-.privacy {
-  text-align: center;
-  font-size: 10px;
-  color: #777583;
-  margin-top: 20px;
-  line-height: 1.8;
-}
-
-/* FOOTER */
-
-footer {
-  border-top: 1px solid var(--border);
-  padding: 27px 7%;
-  display: flex;
-  justify-content: space-between;
-  gap: 15px;
-  color: #777583;
-  font-size: 10px;
-}
-
-@media(max-width:700px) {
-
-  nav {
-    height: 68px;
-    padding: 0 5%;
-  }
-
-  .brand {
-    font-size: 14px;
-  }
-
-  .nav-label {
-    font-size: 9px;
-  }
-
-  main {
-    width: 90%;
-  }
-
-  .hero {
-    padding: 75px 0 50px;
-  }
-
-  .hero h1 {
-    letter-spacing: -2px;
-  }
-
-  .hero-description {
-    font-size: 12px;
-  }
-
-  .categories {
-    grid-template-columns: 1fr;
-    gap: 11px;
-  }
-
-  .category {
-    min-height: auto;
-    padding: 19px;
-  }
-
-  .category-icon {
-    margin-bottom: 12px;
-  }
-
-  .upload-section {
-    margin: 45px 0 60px;
-    padding: 22px 15px;
-  }
-
-  .upload-actions {
-    flex-direction: column;
-  }
-
-  .section-heading p {
-    display: none;
-  }
-
-  footer {
-    flex-direction: column;
-    text-align: center;
-  }
+@media(max-width:700px){
+  nav{height:68px;padding:0 5%}
+  .brand{font-size:14px}
+  .nav-label{font-size:9px}
+  main{width:90%}
+  .hero{padding:75px 0 50px}
+  .hero h1{letter-spacing:-2px}
+  .hero-description{font-size:12px}
+  .categories{grid-template-columns:1fr;gap:11px}
+  .category{min-height:auto;padding:19px}
+  .category-icon{margin-bottom:12px}
+  .upload-section{margin:45px 0 60px;padding:22px 15px}
+  .upload-actions{flex-direction:column}
+  .section-heading p{display:none}
+  .face-options{grid-template-columns:1fr 1fr}
+  .face-option img{height:110px}
+  footer{flex-direction:column;text-align:center}
 }
 </style>
 </head>
@@ -465,37 +346,28 @@ footer {
 <div class="background-glow"></div>
 
 <nav>
-  <div class="brand">
-    FIND MY <span>LOOKALIKE.</span>
-  </div>
+  <div class="brand">FIND MY <span>LOOKALIKE.</span></div>
   <div class="nav-label">DISCOVER YOUR TWIN</div>
 </nav>
 
 <main>
 
 <section class="hero">
-
   <div class="overline">
     <span class="dot"></span>
     A NEW WAY TO DISCOVER RESEMBLANCE
   </div>
 
-  <h1>
-    YOU LOOK LIKE<br>
-    <span>SOMEONE.</span>
-  </h1>
+  <h1>YOU LOOK LIKE<br><span>SOMEONE.</span></h1>
 
   <p class="hero-description">
     From world-famous celebrities to familiar faces
     around the globe. Discover who shares your
     resemblance.
   </p>
-
 </section>
 
-
 <section>
-
   <div class="section-heading">
     <h2>Choose your discovery</h2>
     <p>SELECT ONE CATEGORY</p>
@@ -505,41 +377,30 @@ footer {
 
     <button class="category active"
       onclick="selectCategory(this,'celebrity')">
-
       <span class="selected-mark"></span>
       <span class="category-icon">✦</span>
-
       <h3>Global celebrities</h3>
       <p>Discover your resemblance to famous faces worldwide.</p>
-
     </button>
 
     <button class="category"
       onclick="selectCategory(this,'south-africa')">
-
       <span class="selected-mark"></span>
       <span class="category-icon">◈</span>
-
       <h3>South African stars</h3>
       <p>Find a familiar face from the South African scene.</p>
-
     </button>
 
     <button class="category"
       onclick="selectCategory(this,'community')">
-
       <span class="selected-mark"></span>
       <span class="category-icon">◎</span>
-
       <h3>Worldwide community</h3>
       <p>Discover resemblances with consenting participants.</p>
-
     </button>
 
   </div>
-
 </section>
-
 
 <section class="upload-section">
 
@@ -554,24 +415,16 @@ footer {
   <div class="drop-zone">
 
     <div class="upload-symbol">↥</div>
-
     <h3>Choose your photograph</h3>
-
     <p>PNG, JPG or WEBP · Maximum 10MB</p>
 
-    <input type="file"
-      id="galleryInput"
-      accept="image/jpeg,image/png,image/webp"
-      hidden>
+    <input type="file" id="galleryInput"
+      accept="image/jpeg,image/png,image/webp" hidden>
 
-    <input type="file"
-      id="cameraInput"
-      accept="image/*"
-      capture="user"
-      hidden>
+    <input type="file" id="cameraInput"
+      accept="image/*" capture="user" hidden>
 
     <div class="upload-actions">
-
       <button class="btn btn-outline"
         onclick="document.getElementById('cameraInput').click()">
         TAKE A SELFIE
@@ -581,7 +434,6 @@ footer {
         onclick="document.getElementById('galleryInput').click()">
         CHOOSE PHOTO
       </button>
-
     </div>
 
   </div>
@@ -594,17 +446,30 @@ footer {
     </button>
   </div>
 
+  <div id="facePanel">
+    <h3>Choose your face</h3>
+    <p class="face-instruction">
+      Two faces were detected. Select the person you want
+      Find My Lookalike to use in the next stage.
+    </p>
+    <div class="face-options" id="faceOptions"></div>
+  </div>
+
   <button class="btn btn-primary"
     id="findButton"
-    onclick="startMatching()">
+    onclick="startMatching()"
+    disabled>
     FIND MY LOOKALIKE →
   </button>
 
-  <div class="status" id="status"></div>
+  <div class="status" id="status">
+    Upload a photograph to begin.
+  </div>
 
   <p class="privacy">
-    Your photograph is previewed locally in your browser.
-    AI matching is not yet connected in this prototype.
+    Face detection runs in your browser. Your photograph
+    is not uploaded to a Find My Lookalike server.
+    Actual lookalike matching is still in development.
   </p>
 
 </section>
@@ -616,40 +481,74 @@ footer {
   <span>DISCOVER YOUR FACE TWIN.</span>
 </footer>
 
+<script type="module">
 
-<script>
+import {
+  FaceDetector,
+  FilesetResolver
+} from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
 
 let selectedCategory = "celebrity";
 let selectedPhoto = null;
 let previewURL = null;
+let selectedFace = null;
+let detectedFaces = [];
+let detector = null;
+let detectionVersion = 0;
 
-function selectCategory(element,category) {
+const galleryInput = document.getElementById("galleryInput");
+const cameraInput = document.getElementById("cameraInput");
+const preview = document.getElementById("preview");
+const previewArea = document.getElementById("previewArea");
+const facePanel = document.getElementById("facePanel");
+const faceOptions = document.getElementById("faceOptions");
+const statusText = document.getElementById("status");
+const findButton = document.getElementById("findButton");
 
+function setStatus(message) {
+  statusText.textContent = message;
+}
+
+function selectCategory(element, category) {
   document.querySelectorAll(".category")
     .forEach(card => card.classList.remove("active"));
 
   element.classList.add("active");
-
   selectedCategory = category;
-
 }
 
-const galleryInput =
-  document.getElementById("galleryInput");
+async function getDetector() {
+  if (detector) return detector;
 
-const cameraInput =
-  document.getElementById("cameraInput");
+  setStatus("Loading the facial detection model...");
 
-galleryInput.addEventListener("change",handlePhoto);
-cameraInput.addEventListener("change",handlePhoto);
+  const vision = await FilesetResolver.forVisionTasks(
+    "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
+  );
 
-function handlePhoto(event) {
+  detector = await FaceDetector.createFromOptions(vision, {
+    baseOptions: {
+      modelAssetPath:
+        "https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite",
+      delegate: "CPU"
+    },
+    runningMode: "IMAGE",
+    minDetectionConfidence: 0.5
+  });
 
+  return detector;
+}
+
+galleryInput.addEventListener("change", handlePhoto);
+cameraInput.addEventListener("change", handlePhoto);
+
+async function handlePhoto(event) {
   const file = event.target.files[0];
-
   if (!file) return;
 
-  if (!["image/jpeg","image/png","image/webp"].includes(file.type)) {
+  const version = ++detectionVersion;
+
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
     alert("Please choose a JPG, PNG or WEBP photograph.");
     event.target.value = "";
     return;
@@ -661,47 +560,179 @@ function handlePhoto(event) {
     return;
   }
 
-  if (previewURL) {
-    URL.revokeObjectURL(previewURL);
-  }
+  if (previewURL) URL.revokeObjectURL(previewURL);
 
   selectedPhoto = file;
+  selectedFace = null;
+  detectedFaces = [];
+
+  facePanel.style.display = "none";
+  faceOptions.innerHTML = "";
+  findButton.disabled = true;
+
   previewURL = URL.createObjectURL(file);
+  preview.src = previewURL;
+  previewArea.style.display = "block";
 
-  document.getElementById("preview").src = previewURL;
-  document.getElementById("previewArea").style.display = "block";
+  setStatus("Preparing your photograph...");
 
-  document.getElementById("status").textContent =
-    "Your photograph is ready.";
+  try {
+    await new Promise((resolve, reject) => {
+      preview.onload = resolve;
+      preview.onerror = reject;
+    });
 
+    if (version !== detectionVersion) return;
+
+    const faceDetector = await getDetector();
+
+    if (version !== detectionVersion) return;
+
+    setStatus("Analysing your photograph for faces...");
+
+    const result = faceDetector.detect(preview);
+
+    if (version !== detectionVersion) return;
+
+    detectedFaces = (result.detections || []).filter(item => {
+      return item.categories &&
+        item.categories.length > 0 &&
+        item.categories[0].score >= 0.5 &&
+        item.boundingBox;
+    });
+
+    if (detectedFaces.length === 0) {
+      setStatus("No face detected. Please upload a clear portrait with your face visible.");
+      return;
+    }
+
+    if (detectedFaces.length > 2) {
+      setStatus("More than two faces detected. Please choose a photo containing only one or two faces.");
+      return;
+    }
+
+    if (detectedFaces.length === 1) {
+      selectedFace = 0;
+      findButton.disabled = false;
+      setStatus("One face detected successfully. You're ready for the next stage.");
+      return;
+    }
+
+    showFaceChoices();
+
+  } catch (error) {
+    console.error(error);
+    setStatus("We couldn't load or run the face detector. Check your internet connection and try again.");
+  }
+}
+
+function showFaceChoices() {
+  facePanel.style.display = "block";
+  faceOptions.innerHTML = "";
+
+  detectedFaces.forEach((detection, index) => {
+    const box = detection.boundingBox;
+
+    const x = Math.max(0, box.originX);
+    const y = Math.max(0, box.originY);
+    const width = Math.min(box.width, preview.naturalWidth - x);
+    const height = Math.min(box.height, preview.naturalHeight - y);
+
+    const canvas = document.createElement("canvas");
+    const context = canvas.getContext("2d");
+
+    const paddingX = width * 0.45;
+    const paddingY = height * 0.55;
+
+    const cropX = Math.max(0, x - paddingX);
+    const cropY = Math.max(0, y - paddingY);
+    const cropWidth = Math.min(
+      preview.naturalWidth - cropX,
+      width + paddingX * 2
+    );
+    const cropHeight = Math.min(
+      preview.naturalHeight - cropY,
+      height + paddingY * 2
+    );
+
+    canvas.width = cropWidth;
+    canvas.height = cropHeight;
+
+    context.drawImage(
+      preview,
+      cropX, cropY, cropWidth, cropHeight,
+      0, 0, cropWidth, cropHeight
+    );
+
+    const button = document.createElement("button");
+    button.className = "face-option";
+    button.type = "button";
+
+    const image = document.createElement("img");
+    image.src = canvas.toDataURL("image/jpeg", 0.85);
+    image.alt = "Detected face " + (index + 1);
+
+    const label = document.createElement("span");
+    label.textContent = "SELECT FACE " + (index + 1);
+
+    button.appendChild(image);
+    button.appendChild(label);
+
+    button.addEventListener("click", () => {
+      selectedFace = index;
+
+      document.querySelectorAll(".face-option")
+        .forEach(item => item.classList.remove("selected"));
+
+      button.classList.add("selected");
+
+      findButton.disabled = false;
+
+      setStatus(
+        "Face " + (index + 1) +
+        " selected. You're ready for the next stage."
+      );
+    });
+
+    faceOptions.appendChild(button);
+  });
+
+  setStatus("Two faces detected. Please select the person you want to match.");
 }
 
 function removePhoto() {
+  detectionVersion++;
 
   selectedPhoto = null;
+  selectedFace = null;
+  detectedFaces = [];
 
   if (previewURL) {
     URL.revokeObjectURL(previewURL);
     previewURL = null;
   }
 
-  document.getElementById("preview").removeAttribute("src");
-
-  document.getElementById("previewArea").style.display = "none";
+  preview.removeAttribute("src");
+  previewArea.style.display = "none";
+  facePanel.style.display = "none";
+  faceOptions.innerHTML = "";
 
   galleryInput.value = "";
   cameraInput.value = "";
 
-  document.getElementById("status").textContent =
-    "Photograph removed.";
+  findButton.disabled = true;
 
+  setStatus("Photograph removed. Upload another photo to begin.");
 }
 
 function startMatching() {
-
   if (!selectedPhoto) {
-    document.getElementById("status").textContent =
-      "Please select a photograph first.";
+    setStatus("Please select a photograph first.");
+    return;
+  }
+
+  if (selectedFace === null) {
+    setStatus("Please select a detected face first.");
     return;
   }
 
@@ -711,10 +742,11 @@ function startMatching() {
     community: "Worldwide community"
   };
 
-  document.getElementById("status").textContent =
-    "Photo ready · " + categories[selectedCategory] +
-    " · AI matching will be introduced in Phase 2.";
-
+  setStatus(
+    "Face detected and selected successfully. Category: " +
+    categories[selectedCategory] +
+    ". Actual lookalike matching is the next development stage."
+  );
 }
 
 </script>
